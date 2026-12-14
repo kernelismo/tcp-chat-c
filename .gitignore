@@ -1,0 +1,22 @@
+# 1. Executáveis compilados
+server
+client
+*.out
+
+# 2. Arquivos de objeto e bibliotecas
+*.o
+*.obj
+*.a
+*.so
+*.exe
+
+# 3. Arquivos de configuração do VS Code
+.vscode/
+
+# 4. Arquivos de debug e sistema
+*.dSYM/
+*.su
+*.idb
+*.pdb
+*~
+*.swp
