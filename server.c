@@ -60,24 +60,22 @@ int main() {
     printf("[SERVER] Client connected!\n");
 
     // ----------- recv() esperar dados do cliente antes de fechar a conexão
-    int bytes_rec = recv(clientfd, msg, sizeof(msg) - 1, 0);
+    while (1) {
+        int bytes_rec = recv(clientfd, msg, sizeof(msg) - 1, 0);
 
-    if (bytes_rec < 0) {
-        perror("[SERVER] Recv error");
-        close(clientfd);
-        close(sockfd);
-        return 1;
-    } else if (bytes_rec == 0) {
-        printf("[SERVER] Connection closed!\n");
-        close(clientfd);
-        close(sockfd);
-        return 0;
-    } else {
-        int n = bytes_rec;
-        msg[n] = '\0';
-        printf("[SERVER] - Message received: %s\n", msg);
+        if (bytes_rec < 0) {
+            perror("[SERVER] Recv error");
+            break;
+        } else if (bytes_rec == 0) {
+            printf("[SERVER] Connection closed!\n");
+            break;
+        } else {
+            int n = bytes_rec;
+            msg[n] = '\0';
+            printf("[SERVER] - Message received: %s\n", msg);
+        }
     }
-
+    
     close(clientfd);
     close(sockfd);
     return 0;

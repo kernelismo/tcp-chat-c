@@ -40,27 +40,33 @@ int main() {
 
     printf("[CLIENT] Connected to server!\n");
 
-    // ----------- send() 
-    printf("[CLIENT] - Type your message: ");
-    fgets(msg, sizeof(msg), stdin);
-    msg[strcspn(msg, "\n")] = '\0';
+    // ----------- send() permite o envio de mensagem para o servidor
+    while (1) {
+        printf("[CLIENT] - Type your message: ");
+        fgets(msg, sizeof(msg), stdin);
+        msg[strcspn(msg, "\n")] = '\0';
 
-    size_t tam_msg_send = strlen(msg);
+        if (strcmp(msg, "/sair") == 0) {
+            break;
+        }
 
-    ssize_t bytes_send = send(sockfd, msg, tam_msg_send, 0);
+        size_t tam_msg_send = strlen(msg);
 
-    if (bytes_send < 0) {
-        perror("[CLIENT] Send error");
-        close(sockfd);
-        return 1;
-    } else {
-        if (bytes_send == (ssize_t)tam_msg_send) {
-            printf("[CLIENT] Message sent! All data has been sent!\n");
+        ssize_t bytes_send = send(sockfd, msg, tam_msg_send, 0);
+
+        if (bytes_send < 0) {
+            perror("[CLIENT] Send error");
+            close(sockfd);
+            return 1;
         } else {
-            printf("[CLIENT] Message sent! Not all data was sent!\n");
+            if (bytes_send == (ssize_t)tam_msg_send) {
+                printf("[CLIENT] Message sent! All data has been sent!\n");
+            } else {
+                printf("[CLIENT] Message sent! Not all data was sent!\n");
+            }
         }
     }
-
+    
     close(sockfd);
     return 0;
 }
